@@ -1,9 +1,29 @@
 package:
+  name: assert
   dependencies:
     - console
     - effect
     - prelude
-  name: assert
+
+  test:
+    main: Test.Main
+    dependencies:
+      - exceptions
+      - partial
+
 workspace:
   packageSet:
-    registry: 73.3.0
+    registry: 77.10.1
+  extraPackages:
+    console:
+      path: "../gopurs-console"
+    effect:
+      path: "../gopurs-effect"
+    exceptions:
+      path: "../gopurs-exceptions"
+    partial:
+      path: "../gopurs-partial"
+    prelude:
+      path: "../gopurs-prelude"
+    unsafe-coerce:
+      path: "../gopurs-unsafe-coerce"

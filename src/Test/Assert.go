@@ -1,13 +1,12 @@
-package Test_Assert
+package assert
 
-func AssertImpl(message string, success bool, _ interface{}) interface{} {
+func AssertImpl(message string, success bool) {
 	if !success {
 		panic(message)
 	}
-	return nil
 }
 
-func CheckThrows(fn func(interface{}) interface{}, _ interface{}) bool {
+func CheckThrows[U, A any](fn func(U) A) bool {
 	var success bool
 	func() {
 		defer func() {
@@ -15,7 +14,8 @@ func CheckThrows(fn func(interface{}) interface{}, _ interface{}) bool {
 				success = true
 			}
 		}()
-		fn(nil)
+		var u U
+		fn(u)
 		success = false
 	}()
 	return success
